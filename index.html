@@ -1,0 +1,1876 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="aurora">
+  <title>黃財賢｜資訊主管 ・ ERP／BI 系統整合主管履歷</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Instrument+Sans:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Page and surfaces: deep oceanic slate steps */
+      --background: #0c1214;
+      --surface-container-low: #111a1e;
+      --surface-container: #152024;
+      --surface-container-high: #1c2a30;
+
+      /* Text */
+      --on-surface: #edf3f5;
+      --on-surface-variant: #94a8b0;
+
+      /* Borders */
+      --outline: #38515c;
+      --outline-variant: #213138;
+
+      /* Accents */
+      --primary: #63c7d6;
+      --on-primary: #081214;
+      --primary-container: #163840;
+      --on-primary-container: #c7f0f7;
+      --secondary: #5d7882;
+      --tertiary: #87d69b;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      /* Data series, in order of use */
+      --data-1: #63c7d6;
+      --data-2: #87d69b;
+      --data-3: #e8b954;
+      --data-4: #f08c70;
+      --data-context: #415861;
+
+      /* Fonts */
+      --font-headline: 'Noto Sans TC', 'Instrument Sans', sans-serif;
+      --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      /* Shape */
+      --rounded: 0.5rem;
+      --rounded-lg: 0.75rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-gradient: linear-gradient(180deg, #162226 0%, #111a1e 100%);
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.04em;
+      --sage-tint: color-mix(in srgb, var(--tertiary) 13%, transparent);
+      --sage-border: color-mix(in srgb, var(--tertiary) 35%, transparent);
+      --cyan-tint: color-mix(in srgb, var(--primary) 13%, transparent);
+      --cyan-border: color-mix(in srgb, var(--primary) 35%, transparent);
+      --amber-tint: color-mix(in srgb, var(--data-3) 14%, transparent);
+      --amber-border: color-mix(in srgb, var(--data-3) 35%, transparent);
+      --surface-hover: color-mix(in srgb, var(--surface-container-high) 85%, var(--primary) 15%);
+      --primary-hover: color-mix(in srgb, var(--primary) 86%, var(--on-surface) 14%);
+
+      /* Semantic */
+      --positive: var(--tertiary);
+      --warning: var(--data-3);
+      --focus: var(--primary);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.25rem, 1.5rem + 3vw, 3.5rem);
+      --headline-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.125rem);
+      --subhead-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Top Bar */
+    .site-header {
+      border-bottom: var(--hairline);
+      background-color: var(--surface-container-low);
+    }
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .brand-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .brand-name {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.0625rem;
+      color: var(--on-surface);
+      letter-spacing: var(--heading-tracking);
+    }
+    .brand-role {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .header-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 var(--space-sm);
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      border-radius: var(--rounded);
+      transition: color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-link:hover {
+      color: var(--primary);
+      background-color: var(--surface-container);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: var(--hairline-strong);
+      background-color: transparent;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover {
+      background-color: var(--surface-container-high);
+      border-color: var(--primary);
+    }
+    .btn:active {
+      transform: translateY(1px);
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    /* Typography helpers */
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+    }
+    .section-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+    }
+    .section-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      line-height: 1.22;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+    }
+    .section-lede {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 68ch;
+      line-height: 1.6;
+    }
+
+    /* Panel Treatment 1 */
+    .panel {
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    /* Hero Section */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+      padding-top: var(--space-md);
+    }
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .hero-target {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+      font-weight: 500;
+      letter-spacing: 0.02em;
+    }
+    .hero-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+    }
+    .hero-subtitle {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      color: var(--on-primary-container);
+      line-height: 1.4;
+    }
+    .hero-prose {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      line-height: 1.7;
+    }
+    .hero-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm) var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+      margin-top: var(--space-xs);
+    }
+    .meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .meta-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .meta-value {
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+
+    /* KPI 2x2 Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-card {
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.625rem, 1.3rem + 1vw, 2.25rem);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.15;
+      color: var(--on-surface);
+    }
+    .kpi-delta {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      width: fit-content;
+    }
+    .delta-sage {
+      background: var(--sage-tint);
+      color: var(--tertiary);
+      border: 1px solid var(--sage-border);
+    }
+    .delta-cyan {
+      background: var(--cyan-tint);
+      color: var(--primary);
+      border: 1px solid var(--cyan-border);
+    }
+    .delta-amber {
+      background: var(--amber-tint);
+      color: var(--data-3);
+      border: 1px solid var(--amber-border);
+    }
+
+    /* Section 2: Competency Matrix */
+    .competency-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .competency-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .comp-btn {
+      text-align: left;
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-height: 44px;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .comp-btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--outline);
+    }
+    .comp-btn[aria-pressed="true"] {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      box-shadow: inset 3px 0 0 var(--primary);
+    }
+    .comp-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+      letter-spacing: 0.03em;
+    }
+    .comp-name {
+      font-weight: 600;
+      font-size: 1rem;
+      line-height: 1.35;
+      color: var(--on-surface);
+    }
+    .comp-brief {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+    }
+
+    .comp-detail {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .comp-detail-head {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+    }
+    .comp-detail-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .stack-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .tech-chip {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-high);
+      border: var(--hairline);
+      color: var(--on-primary-container);
+    }
+    .detail-block-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .detail-text {
+      margin: 0;
+      color: var(--on-surface);
+      line-height: 1.65;
+    }
+
+    /* Section 3: Outcomes & Chart */
+    .chart-showcase {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+    .chart-container {
+      position: relative;
+      min-height: 260px;
+      width: 100%;
+    }
+    .chart-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .chart-title {
+      margin: 0;
+      font-size: 1.0625rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .chart-unit {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .audit-callout-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      justify-content: space-between;
+    }
+    .mini-stat {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+    }
+    .mini-stat:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+    .mini-stat-title {
+      font-weight: 600;
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .mini-stat-num {
+      font-family: var(--font-label);
+      color: var(--data-3);
+      font-weight: 600;
+    }
+    .mini-stat-desc {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      line-height: 1.55;
+    }
+
+    /* Filter Bar & Comparison Cards */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .filter-pill {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline-strong);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .filter-pill:hover {
+      background-color: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .filter-pill[aria-pressed="true"] {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    .cases-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .case-card {
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .case-card[hidden] {
+      display: none;
+    }
+    .case-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .case-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: 1.1875rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .case-meta {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .case-year {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+      background: var(--cyan-tint);
+      border: 1px solid var(--cyan-border);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .case-compare {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+      gap: var(--space-md);
+    }
+    .compare-box {
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border: var(--hairline);
+    }
+    .compare-before {
+      background-color: var(--background);
+    }
+    .compare-after {
+      background-color: var(--surface-container-low);
+      border-color: var(--sage-border);
+    }
+    .compare-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+    .label-before { color: var(--on-surface-variant); }
+    .label-after { color: var(--tertiary); }
+    .compare-text {
+      margin: 0;
+      font-size: 0.9375rem;
+      line-height: 1.6;
+      color: var(--on-surface);
+    }
+
+    /* Section 4: Career Timeline & Education */
+    .career-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .timeline {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      padding-left: var(--space-lg);
+      border-left: 2px solid var(--outline-variant);
+    }
+    .timeline-item {
+      position: relative;
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: calc(-1 * var(--space-lg) - 7px);
+      top: 1.35rem;
+      width: 12px;
+      height: 12px;
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container);
+      border: 2px solid var(--primary);
+    }
+    .timeline-item.is-current::before {
+      background-color: var(--primary);
+    }
+    .timeline-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+    }
+    .timeline-company {
+      margin: 0;
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .timeline-period {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+    }
+    .timeline-role {
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--on-primary-container);
+      margin-bottom: var(--space-sm);
+    }
+    .timeline-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-sm);
+    }
+    .timeline-list {
+      margin: 0;
+      padding-left: 1.2rem;
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .timeline-list li {
+      line-height: 1.55;
+    }
+    .timeline-list strong {
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+
+    .sidebar-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .edu-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+    .edu-table th {
+      text-align: left;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      padding: var(--space-sm) 0;
+      border-bottom: var(--hairline);
+    }
+    .edu-table td {
+      padding: var(--space-sm) 0;
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
+    .edu-table tr:last-child td {
+      border-bottom: 0;
+    }
+    .edu-school {
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .edu-dept {
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+    .edu-year {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    /* Section 5: Role-Fit & Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .checklist-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .check-option {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      min-height: 44px;
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .check-option:hover {
+      border-color: var(--outline);
+      background-color: var(--surface-container-low);
+    }
+    .check-option input[type="checkbox"] {
+      margin-top: 0.25rem;
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .check-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .check-title {
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+    .check-sub {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+    .fit-summary-box {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .fit-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+      margin-top: var(--space-xs);
+    }
+    .copy-feedback {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      min-height: 1.25rem;
+    }
+
+    .availability-banner {
+      background-color: var(--primary-container);
+      border: 1px solid var(--cyan-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .availability-title {
+      margin: 0 0 var(--space-xs) 0;
+      font-weight: 600;
+      color: var(--on-primary-container);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .availability-desc {
+      margin: 0;
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+    }
+    .condition-list {
+      display: grid;
+      gap: var(--space-sm);
+      margin: 0 0 var(--space-md) 0;
+      padding: 0;
+      list-style: none;
+    }
+    .condition-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+      font-size: 0.9375rem;
+    }
+    .condition-key {
+      font-family: var(--font-label);
+      color: var(--on-surface-variant);
+      min-width: 110px;
+    }
+    .condition-val {
+      color: var(--on-surface);
+      font-weight: 500;
+      text-align: right;
+      flex: 1;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: var(--hairline);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+
+    /* Reveal animation */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive breakpoints */
+    @media (max-width: 920px) {
+      .hero-grid,
+      .competency-layout,
+      .chart-showcase,
+      .career-layout,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .kpi-grid,
+      .hero-meta-grid,
+      .case-compare {
+        grid-template-columns: 1fr;
+      }
+      .condition-val {
+        text-align: left;
+      }
+      .header-inner {
+        padding: var(--space-sm) var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-item {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    @media print {
+      body {
+        background: var(--on-surface);
+        color: var(--background);
+      }
+      .site-header .header-nav,
+      .filter-bar,
+      .fit-actions {
+        display: none;
+      }
+      .panel, .kpi-card, .case-card, .timeline-item {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-block">
+        <span class="brand-name">黃財賢</span>
+        <span class="brand-role">資訊主管 ／ ERP 與 BI 系統整合主管</span>
+      </div>
+      <nav class="header-nav" aria-label="頁面段落導覽">
+        <a class="nav-link" href="#overview">核心定位</a>
+        <a class="nav-link" href="#competencies">專長矩陣</a>
+        <a class="nav-link" href="#outcomes">關鍵戰果</a>
+        <a class="nav-link" href="#career">職涯時間軸</a>
+        <a class="nav-link" href="#contact">聯繫與摘要</a>
+        <button type="button" class="btn" onclick="window.print()" aria-label="列印或另存 PDF 履歷">
+          <i data-lucide="printer" width="16" height="16" aria-hidden="true"></i>
+          列印摘要
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-grid">
+
+    <!-- 1. Hero & Core KPIs -->
+    <section id="overview" aria-labelledby="hero-heading">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="hero-target">目標職稱：資訊主管 ／ ERP 與 BI 系統整合主管 ｜ 希望地區：台中市、苗栗縣</div>
+          <h1 id="hero-heading" class="hero-title">黃財賢</h1>
+          <p class="hero-subtitle">深耕製造業 20+ 年，貫通底層 MS SQL、ERP／BI 整合與資安治理的實戰型資訊主管</p>
+          <p class="hero-prose">
+            具備 25 年以上企業資訊管理與系統整合經驗，歷練設備維運、多廠區機房與網路架構、鼎新 ERP 導入升級，以及跨部門營運數據分析。習慣從現場與管理層的真實痛點出發，以 MS SQL、Excel VBA 與 Python 將高耗時人工作業自動化，並在資安稽核與企業 AI 原型評估中建立務實可驗證的轉型基準。
+          </p>
+
+          <div class="hero-meta-grid">
+            <div class="meta-item">
+              <span class="meta-label">累計年資結構</span>
+              <span class="meta-value">25 年以上（製造業實戰 20+ 年）</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">資格認證與培訓</span>
+              <span class="meta-value">Microsoft MCTS · Cisco CCNA · AI 工作流實務班</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">最高學歷</span>
+              <span class="meta-value">新埔工商專校 電子計算機科</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">就業與到職狀態</span>
+              <span class="meta-value">在職中（錄取後隨時可上班）</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="kpi-grid" aria-label="核心量化戰果指標">
+          <article class="kpi-card">
+            <span class="kpi-label">企業資訊實務資歷</span>
+            <div class="kpi-value">25+ 年</div>
+            <span class="kpi-delta delta-cyan">含 20+ 年製造業系統與機房治理</span>
+          </article>
+
+          <article class="kpi-card">
+            <span class="kpi-label">半年進銷存 BI 報表</span>
+            <div class="kpi-value">50 → 1 分鐘</div>
+            <span class="kpi-delta delta-sage">MS SQL 調校，產出效能省時 98%</span>
+          </article>
+
+          <article class="kpi-card">
+            <span class="kpi-label">出貨檢驗 XML 轉檔</span>
+            <div class="kpi-value">省時約 97%</div>
+            <span class="kpi-delta delta-sage">10 筆 50 分鐘降至 1.5 分鐘，免委外</span>
+          </article>
+
+          <article class="kpi-card">
+            <span class="kpi-label">核心客戶資安稽核</span>
+            <div class="kpi-value">達成 80 分</div>
+            <span class="kpi-delta delta-amber">資訊管理辦法與稽核文件合規落地</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Core Competency Matrix -->
+    <section id="competencies" class="reveal-item" aria-labelledby="comp-heading">
+      <div class="section-header">
+        <span class="section-kicker">Core Competency Matrix</span>
+        <h2 id="comp-heading" class="section-title">核心專長矩陣：從資料底層到跨系統治理</h2>
+        <p class="section-lede">點選左側任一專業領域，可檢視對應的技術堆疊、實際製造業應用工法與可驗證的組織效益。</p>
+      </div>
+
+      <div class="competency-layout">
+        <div class="competency-grid" role="group" aria-label="核心專長領域選單">
+          <button type="button" class="comp-btn" data-comp="erp" aria-pressed="true" onclick="selectCompetency('erp')">
+            <span class="comp-tag">01 ／ ERP・BI</span>
+            <span class="comp-name">鼎新 ERP 與 BI 整合</span>
+            <span class="comp-brief">無原始碼差異比對升級、多廠區上線、成本與毛利分析</span>
+          </button>
+
+          <button type="button" class="comp-btn" data-comp="sql" aria-pressed="false" onclick="selectCompetency('sql')">
+            <span class="comp-tag">02 ／ Database</span>
+            <span class="comp-name">MS SQL 調校與資料清洗</span>
+            <span class="comp-brief">查詢邏輯重構、跨系統主檔清洗、Crystal Reports 開發</span>
+          </button>
+
+          <button type="button" class="comp-btn" data-comp="crmhr" aria-pressed="false" onclick="selectCompetency('crmhr')">
+            <span class="comp-tag">03 ／ Enterprise Apps</span>
+            <span class="comp-name">CRM 與 HR 系統導入</span>
+            <span class="comp-brief">HubSpot CRM 評估串接、飛騰人資系統計薪自動化</span>
+          </button>
+
+          <button type="button" class="comp-btn" data-comp="vba" aria-pressed="false" onclick="selectCompetency('vba')">
+            <span class="comp-tag">04 ／ Automation</span>
+            <span class="comp-name">Excel VBA 流程自動化</span>
+            <span class="comp-brief">XML 檢驗自動轉檔、進口沖帳優化與 QR Code 標籤規範</span>
+          </button>
+
+          <button type="button" class="comp-btn" data-comp="infra" aria-pressed="false" onclick="selectCompetency('infra')">
+            <span class="comp-tag">05 ／ Security &amp; Infra</span>
+            <span class="comp-name">資安合規與基礎架構</span>
+            <span class="comp-brief">客戶稽核 80 分達標、AD/Mail/VPN 與災難復原演練</span>
+          </button>
+
+          <button type="button" class="comp-btn" data-comp="ai" aria-pressed="false" onclick="selectCompetency('ai')">
+            <span class="comp-tag">06 ／ AI Prototype</span>
+            <span class="comp-name">AI 與文件管理原型驗證</span>
+            <span class="comp-brief">Python + Docker 部署 AnythingLLM / Ollama、ISO 系統原型</span>
+          </button>
+
+          <button type="button" class="comp-btn" data-comp="cert" aria-pressed="false" onclick="selectCompetency('cert')">
+            <span class="comp-tag">07 ／ Credentials</span>
+            <span class="comp-name">國際認證與跨廠溝通</span>
+            <span class="comp-brief">MCTS、CCNA 雙認證，台語精通、跨部門與供應商對接</span>
+          </button>
+        </div>
+
+        <article id="comp-detail-panel" class="panel comp-detail" aria-live="polite">
+          <div class="comp-detail-head">
+            <span id="comp-detail-tag" class="comp-tag">01 ／ ERP・BI</span>
+            <h3 id="comp-detail-title" class="comp-detail-title">鼎新 ERP 與 BI 系統整合</h3>
+            <div id="comp-detail-stack" class="stack-row">
+              <span class="tech-chip">鼎新 ERP</span>
+              <span class="tech-chip">鼎新 BI</span>
+              <span class="tech-chip">SAP Crystal Reports</span>
+              <span class="tech-chip">跨廠區連線</span>
+            </div>
+          </div>
+          <div class="well">
+            <div class="detail-block-label">實務工法與落地情境</div>
+            <p id="comp-detail-practice" class="detail-text">
+              2024 年於陸昌化工在舊版缺乏客製程式原始碼的限制下，獨立完成客製與標準程式差異比對、跨部門需求整合並順利完成系統升級上線；過去亦曾於高志先輔導台灣廠鼎新 ERP 上線，再赴大陸廠完成導入與跨廠區系統連線整合。
+            </p>
+          </div>
+          <div class="well">
+            <div class="detail-block-label">對製造業管理層的實質效益</div>
+            <p id="comp-detail-impact" class="detail-text">
+              確保核心營運系統平穩升級不中斷，並進一步在 BI 層建置料工費成本差異分析、多公司別銀行帳本分析，以及整合安全存量／MOQ／交期的庫存補貨預警表，縮短管理決策的資訊落差。
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. Key Outcomes Showcase -->
+    <section id="outcomes" class="reveal-item" aria-labelledby="outcomes-heading">
+      <div class="section-header">
+        <span class="section-kicker">Verified Operational Impact — 2022/11 to Present</span>
+        <h2 id="outcomes-heading" class="section-title">關鍵戰果展示：陸昌化工實務改善對照</h2>
+        <p class="section-lede">聚焦 2022 年 11 月起於陸昌化工主導的系統升級、MS SQL 調校、營運自動化與合規治理實績。</p>
+      </div>
+
+      <div class="chart-showcase">
+        <div class="panel">
+          <div class="chart-title-row">
+            <h3 class="chart-title">資料處理與報表產出耗時對比（改善前 vs. 改善後）</h3>
+            <span class="chart-unit">單位：分鐘（數值越低越佳）</span>
+          </div>
+          <div class="chart-container">
+            <canvas id="efficiencyChart" aria-label="BI 報表與 XML 轉檔改善前後耗時對比長條圖"></canvas>
+          </div>
+        </div>
+
+        <div class="panel audit-callout-list">
+          <div class="mini-stat">
+            <div class="mini-stat-title">
+              <span>半年原料成品進銷存報表</span>
+              <span class="mini-stat-num">50 分鐘 → 1 分鐘</span>
+            </div>
+            <p class="mini-stat-desc">透過 MS SQL 查詢邏輯優化，省時達 98%，並同步延伸至料工費成本差異與庫存補貨預警分析。</p>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-stat-title">
+              <span>客戶出貨檢驗 XML 轉檔（10 筆）</span>
+              <span class="mini-stat-num">50 分鐘 → 1.5 分鐘</span>
+            </div>
+            <p class="mini-stat-desc">以 Excel VBA 自主開發轉檔程式，省時約 97%，免除外部委外費用並獲得客戶來信肯定。</p>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-stat-title">
+              <span>核心客戶資安稽核分數</span>
+              <span class="mini-stat-num">達成 80 分門檻</span>
+            </div>
+            <p class="mini-stat-desc">協助建置資訊管理辦法與補齊稽核佐證文件，兼顧主機網路穩定維運與大客戶合規要求。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="戰果類別篩選">
+        <button type="button" class="filter-pill" data-filter="all" aria-pressed="true" onclick="filterCases('all')">全部戰果 (5)</button>
+        <button type="button" class="filter-pill" data-filter="systems" aria-pressed="false" onclick="filterCases('systems')">系統升級與導入</button>
+        <button type="button" class="filter-pill" data-filter="bi" aria-pressed="false" onclick="filterCases('bi')">BI 與毛利分析</button>
+        <button type="button" class="filter-pill" data-filter="automation" aria-pressed="false" onclick="filterCases('automation')">流程自動化與標籤</button>
+        <button type="button" class="filter-pill" data-filter="governance" aria-pressed="false" onclick="filterCases('governance')">資安合規與 AI 原型</button>
+      </div>
+
+      <div class="cases-list" id="cases-list">
+        <article class="case-card" data-category="systems">
+          <div class="case-head">
+            <h3 class="case-title">鼎新 ERP／BI 系統跨版本升級上線</h3>
+            <div class="case-meta">
+              <span class="case-year">2024</span>
+            </div>
+          </div>
+          <div class="case-compare">
+            <div class="compare-box compare-before">
+              <span class="compare-label label-before">改善前 ／ 面臨限制</span>
+              <p class="compare-text">舊版 ERP 缺乏客製程式原始碼，直接升級容易造成既有作業邏輯斷裂，且各部門操作需求尚未收斂對齊。</p>
+            </div>
+            <div class="compare-box compare-after">
+              <span class="compare-label label-after">改善後 ／ 實務作為與成效</span>
+              <p class="compare-text">獨立完成客製與標準程式的結構差異比對，並主導跨部門流程需求整合，讓新版鼎新 ERP 與 BI 順利切換上線。</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="case-card" data-category="systems">
+          <div class="case-head">
+            <h3 class="case-title">飛騰人資系統與 HubSpot CRM 評估導入</h3>
+            <div class="case-meta">
+              <span class="case-year">2024–2025</span>
+            </div>
+          </div>
+          <div class="case-compare">
+            <div class="compare-box compare-before">
+              <span class="compare-label label-before">改善前 ／ 面臨痛點</span>
+              <p class="compare-text">特休與請假依賴人工核對計算並轉入計薪，存在人為錯誤風險；業務端客戶資訊與鼎新 ERP 客戶主檔各自獨立。</p>
+            </div>
+            <div class="compare-box compare-after">
+              <span class="compare-label label-after">改善後 ／ 實務作為與成效</span>
+              <p class="compare-text">2024 年主導導入飛騰 HR 系統實現請假與特休自動帶入計薪；2025 年依業務需求評估導入 HubSpot CRM，透過 MS SQL 清洗整合 ERP 客戶主檔順利匯入上線。</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="case-card" data-category="bi">
+          <div class="case-head">
+            <h3 class="case-title">MS SQL 報表效能調校、成本差異與客戶毛利歸屬分析</h3>
+            <div class="case-meta">
+              <span class="case-year">2022–2026</span>
+            </div>
+          </div>
+          <div class="case-compare">
+            <div class="compare-box compare-before">
+              <span class="compare-label label-before">改善前 ／ 面臨痛點</span>
+              <p class="compare-text">半年原料成品進銷存報表產出需耗時 50 分鐘；運費、佣金、報關、拖櫃、派車等五項費用缺乏依客戶精準歸屬的系統邏輯，難即時評估客戶真實貢獻度。</p>
+            </div>
+            <div class="compare-box compare-after">
+              <span class="compare-label label-after">改善後 ／ 實務作為與成效</span>
+              <p class="compare-text">重構 MS SQL 查詢邏輯將進銷存報表縮至 1 分鐘；建置料工費差異、多公司銀行帳本與安全存量／MOQ／交期預警表；於 2026 年重設五項費用歸屬流程並建立毛利排名邏輯，規劃 BI 自動派送供管理層決策。</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="case-card" data-category="automation">
+          <div class="case-head">
+            <h3 class="case-title">出貨檢驗 XML 自動轉檔、進口沖帳與 QR Code 標籤改善</h3>
+            <div class="case-meta">
+              <span class="case-year">2026</span>
+            </div>
+          </div>
+          <div class="case-compare">
+            <div class="compare-box compare-before">
+              <span class="compare-label label-before">改善前 ／ 面臨風險</span>
+              <p class="compare-text">客戶出貨檢驗 XML 檔 10 筆人工處理需耗時 50 分鐘，委外開發成本高；進口費用沖帳分類繁雜，且 QR Code 標籤流水號格式易引發客戶端掃描規範風險。</p>
+            </div>
+            <div class="compare-box compare-after">
+              <span class="compare-label label-after">改善後 ／ 實務作為與成效</span>
+              <p class="compare-text">以 Excel VBA 自主開發轉檔程式，將 10 筆處理壓縮至 1.5 分鐘（省時約 97%），免除委外費用並獲客戶來信肯定；同步優化進口沖帳分類流程及調整 QR Code 流水號格式，降低退貨與客訴風險。</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="case-card" data-category="governance">
+          <div class="case-head">
+            <h3 class="case-title">核心客戶資安稽核達標與 AI／ISO 文件系統原型驗證</h3>
+            <div class="case-meta">
+              <span class="case-year">2026</span>
+            </div>
+          </div>
+          <div class="case-compare">
+            <div class="compare-box compare-before">
+              <span class="compare-label label-before">改善前 ／ 企業需求</span>
+              <p class="compare-text">面臨核心客戶嚴格資安稽核門檻，亟需補齊制度文件與治理紀錄；同時管理層欲評估將 BI 數據與內部 ISO 文件導入 AI 輔助檢索的可行性。</p>
+            </div>
+            <div class="compare-box compare-after">
+              <span class="compare-label label-after">改善後 ／ 實務作為與成效</span>
+              <p class="compare-text">協助建置資訊管理辦法並補齊稽核文件，達成核心客戶 80 分門檻；並以 Python 搭配 Docker 部署 AnythingLLM 驗證 BI 報表轉 AI 分析可行性，另以 Python 開發 ISO 文件管理系統原型作為轉型評估基準。</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. Career Timeline -->
+    <section id="career" class="reveal-item" aria-labelledby="career-heading">
+      <div class="section-header">
+        <span class="section-kicker">Career Trajectory — 25+ Years</span>
+        <h2 id="career-heading" class="section-title">完整職涯時間軸與專業背景</h2>
+        <p class="section-lede">從電腦設備維護、軟體建置起步，歷練集團跨廠 ERP 導入與 8 年食品業 MIS 課長，逐步深化至化學製造業系統整合與數據治理。</p>
+      </div>
+
+      <div class="career-layout">
+        <div class="timeline" aria-label="工作經歷時間軸">
+          <article class="timeline-item is-current">
+            <div class="timeline-head">
+              <h3 class="timeline-company">陸昌化工股份有限公司</h3>
+              <span class="timeline-period">2022/11 – 仍在職</span>
+            </div>
+            <div class="timeline-role">資訊專員（ERP／BI 系統分析與整合）｜MIS／網管主管</div>
+            <div class="timeline-meta">台中市大甲區 ｜ 其他化學相關製造業（100–500 人）</div>
+            <ul class="timeline-list">
+              <li><strong>系統升級整合：</strong>獨立完成無客製原始碼環境下之鼎新 ERP／BI 升級上線，並主導飛騰 HR 與 HubSpot CRM 導入串接。</li>
+              <li><strong>數據與自動化：</strong>MS SQL 調校使半年進銷存報表由 50 分鐘縮至 1 分鐘；Excel VBA 開發 XML 轉檔省時約 97%；建立五項客戶費用歸屬與毛利分析邏輯。</li>
+              <li><strong>資安與 AI 驗證：</strong>補齊資訊管理辦法達成核心客戶 80 分稽核門檻；以 Python + Docker 部署 AnythingLLM 並開發 ISO 文件管理原型。</li>
+            </ul>
+          </article>
+
+          <article class="timeline-item">
+            <div class="timeline-head">
+              <h3 class="timeline-company">泉順食品股份有限公司</h3>
+              <span class="timeline-period">2014/10 – 2022/10（8 年 1 個月）</span>
+            </div>
+            <div class="timeline-role">課長 ｜ MIS／網管主管</div>
+            <div class="timeline-meta">苗栗縣苑裡鎮 ｜ 其他食品製造業（100–500 人）</div>
+            <ul class="timeline-list">
+              <li><strong>薪資計算自動化：</strong>自行撰寫 SQL 擷取 ERP 資料，搭配 SAP Crystal Reports 自動計算業務與司機薪資。</li>
+              <li><strong>營運分析報表：</strong>建置訂單與銷貨分析報表，支援各部門掌握即時營運狀況。</li>
+              <li><strong>ERP 與基礎架構：</strong>負責鼎新 ERP 與資料庫維運，統籌防火牆、無線網路及 AD、Mail、File Server 等核心主機。</li>
+              <li><strong>資安與採購：</strong>建立資訊安全管理規範，定期執行備份與災難復原演練，並負責軟硬體評估、議價與採購。</li>
+            </ul>
+          </article>
+
+          <article class="timeline-item">
+            <div class="timeline-head">
+              <h3 class="timeline-company">高志股份有限公司</h3>
+              <span class="timeline-period">2009/10 – 2014/10（5 年 1 個月）</span>
+            </div>
+            <div class="timeline-role">課長 ｜ MIS／網管主管（管理 4 人以下）</div>
+            <div class="timeline-meta">台中市外埔區 ｜ 自行車及其零件製造業（100–500 人）</div>
+            <ul class="timeline-list">
+              <li><strong>跨廠 ERP 導入：</strong>先輔導台灣廠鼎新 ERP 上線，再赴大陸廠輔導上線，完成跨廠區系統連線整合。</li>
+              <li><strong>核心機房高可用維運：</strong>統籌全公司防火牆、無線網路與 AD、Mail、File Server 規劃及穩定維運。</li>
+              <li><strong>資安制度與採購預算：</strong>建立資安規範、執行備份與災難復原演練，控管軟硬體設備評估、議價與採購。</li>
+              <li><strong>通訊與支援：</strong>管理公司 OA 環境及總機交換機系統，統籌跨部門資訊問題排除。</li>
+            </ul>
+          </article>
+
+          <article class="timeline-item">
+            <div class="timeline-head">
+              <h3 class="timeline-company">野寶科技股份有限公司</h3>
+              <span class="timeline-period">2005/10 – 2009/10（4 年 1 個月）</span>
+            </div>
+            <div class="timeline-role">資訊工程師 ｜ 系統工程師</div>
+            <div class="timeline-meta">台中市大甲區 ｜ 自行車及其零件製造業（500 人以上）</div>
+            <ul class="timeline-list">
+              <li>輔導集團 ERP 系統上線並建立資訊管理 SOP 標準作業文件。</li>
+              <li>建置維護集團主機房網路架構、防火牆 VPN 及備援機制。</li>
+              <li>導入與管理集團 EIP、Flow 電子簽核與 ISO 專案系統，並維運 AD、Mail、File 主機群及辦公室週邊設備。</li>
+            </ul>
+          </article>
+
+          <article class="timeline-item">
+            <div class="timeline-head">
+              <h3 class="timeline-company">亞協資訊</h3>
+              <span class="timeline-period">2002/1 – 2005/10（3 年 10 個月）</span>
+            </div>
+            <div class="timeline-role">工程師 ｜ 軟體工程師</div>
+            <div class="timeline-meta">台中市大甲區 ｜ 電腦軟體服務業（1–30 人）</div>
+            <ul class="timeline-list">
+              <li>協助中小企業架設 Exchange、FTP、AD 與 ERP 主機，並協助規劃公司網路環境與 OA 辦公室。</li>
+              <li>負責 ERP 輔導上線及企業端 PC 與週邊設備維護銷售。</li>
+            </ul>
+          </article>
+
+          <article class="timeline-item">
+            <div class="timeline-head">
+              <h3 class="timeline-company">明樣 3C</h3>
+              <span class="timeline-period">1999/9 – 2002/1（2 年 5 個月）</span>
+            </div>
+            <div class="timeline-role">業務工程師 ｜ 資訊設備管制人員</div>
+            <div class="timeline-meta">台中市大甲區 ｜ 電腦及其週邊設備製造業（500 人以上）</div>
+            <ul class="timeline-list">
+              <li>電腦 PC、主機及各類週邊設備之維護與銷售，協助企業行號網路建置維護，並規劃賣場進出貨管理。</li>
+            </ul>
+          </article>
+        </div>
+
+        <aside class="sidebar-stack" aria-label="學歷、認證與語言能力">
+          <div class="panel">
+            <div class="detail-block-label">學歷背景</div>
+            <table class="edu-table">
+              <thead>
+                <tr>
+                  <th>學校與科系</th>
+                  <th style="text-align: right;">修業期間</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <div class="edu-school">新埔工商專校</div>
+                    <div class="edu-dept">電子計算機 ・ 二專畢業</div>
+                  </td>
+                  <td class="edu-year">1994/9–1996/6</td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="edu-school">大甲高工</div>
+                    <div class="edu-dept">電子科 ・ 高職畢業</div>
+                  </td>
+                  <td class="edu-year">1992/9–1994/6</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="panel">
+            <div class="detail-block-label">專業資格與進修認證</div>
+            <div class="stack-row" style="margin-top: var(--space-sm);">
+              <span class="tech-chip">Microsoft MCTS</span>
+              <span class="tech-chip">Cisco CCNA</span>
+              <span class="tech-chip">AI 工作流實務班</span>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="detail-block-label">語言溝通能力</div>
+            <ul class="condition-list" style="margin-top: var(--space-sm); margin-bottom: 0;">
+              <li class="condition-row">
+                <span class="condition-key">台語</span>
+                <span class="condition-val">精通</span>
+              </li>
+              <li class="condition-row">
+                <span class="condition-key">客語</span>
+                <span class="condition-val">略懂</span>
+              </li>
+              <li class="condition-row" style="border-bottom: 0; padding-bottom: 0;">
+                <span class="condition-key">英文</span>
+                <span class="condition-val">聽 / 說 / 讀 / 寫 略懂</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="panel">
+            <div class="detail-block-label">職涯演進主軸</div>
+            <p class="detail-text" style="font-size: 0.9375rem; color: var(--on-surface-variant);">
+              1999 年由硬體與網路服務出發，2005 年進入大型製造業承擔集團基礎架構與流程系統；2009–2022 年連續兩任製造業 MIS 課長，累積兩岸跨廠 ERP 上線、SQL 計薪與資安災難演練實績；2022 年起專注 ERP／BI 整合調校、流程自動化與 AI 落地評估。
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 5. Role-Fit & Contact Summary -->
+    <section id="contact" class="reveal-item" aria-labelledby="contact-heading">
+      <div class="section-header">
+        <span class="section-kicker">Executive Summary &amp; Availability</span>
+        <h2 id="contact-heading" class="section-title">聯繫時段與履歷摘要說明</h2>
+        <p class="section-lede">為保護個人隱私，本頁不直接公開手機號碼、電子郵件與詳細通訊地址；歡迎透過既有招募管道或推薦窗口聯繫預約面談。</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="panel">
+          <div class="detail-block-label">企業需求快速對照（勾選貴司當前關鍵課題）</div>
+          <p class="detail-text" style="font-size: 0.9375rem; color: var(--on-surface-variant); margin-bottom: var(--space-md);">
+            點選下列企業常見資訊痛點，即時彙整黃財賢對應的實務經歷並可複製面談對焦摘要：
+          </p>
+
+          <div class="checklist-group" id="fit-checklist">
+            <label class="check-option">
+              <input type="checkbox" value="erp" checked onchange="updateRoleFit()">
+              <span class="check-text">
+                <span class="check-title">鼎新 ERP 升級、跨廠導入或 CRM／HR 整合</span>
+                <span class="check-sub">無原始碼差異比對上線、兩岸跨廠連線、HubSpot CRM 與飛騰 HR 串接</span>
+              </span>
+            </label>
+
+            <label class="check-option">
+              <input type="checkbox" value="bi" checked onchange="updateRoleFit()">
+              <span class="check-text">
+                <span class="check-title">MS SQL 報表調校與營運毛利／成本決策分析</span>
+                <span class="check-sub">進銷存報表 50 分鐘縮至 1 分鐘、料工費差異、五項費用歸屬與補貨預警</span>
+              </span>
+            </label>
+
+            <label class="check-option">
+              <input type="checkbox" value="auto" onchange="updateRoleFit()">
+              <span class="check-text">
+                <span class="check-title">高耗時人工表單與客戶出貨作業自動化</span>
+                <span class="check-sub">Excel VBA XML 轉檔省時約 97%、進口沖帳分類、QR Code 標籤防呆</span>
+              </span>
+            </label>
+
+            <label class="check-option">
+              <input type="checkbox" value="sec" onchange="updateRoleFit()">
+              <span class="check-text">
+                <span class="check-title">客戶資安稽核合規、機房備援與 AI 轉型評估</span>
+                <span class="check-sub">核心客戶稽核 80 分達標、MCTS／CCNA、Python + Docker AnythingLLM 原型</span>
+              </span>
+            </label>
+          </div>
+
+          <div class="fit-summary-box">
+            <div class="detail-block-label">匹配實績對焦結果</div>
+            <p id="fit-output-text" class="detail-text" style="font-size: 0.9375rem;"></p>
+            <div class="fit-actions">
+              <button type="button" class="btn btn-primary" onclick="copyExecutiveBrief()">
+                <i data-lucide="clipboard-copy" width="16" height="16" aria-hidden="true"></i>
+                複製履歷匹配摘要
+              </button>
+              <span id="copy-feedback" class="copy-feedback" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="availability-banner">
+            <h3 class="availability-title">
+              <i data-lucide="clock" width="18" height="18" aria-hidden="true"></i>
+              建議聯繫時段：平日晚上 6 點後、假日方便聯繫
+            </h3>
+            <p class="availability-desc">目前在職中，錄取後隨時可配合到職規劃；敬請透過原履歷投遞平台站內訊息或招募窗口安排電話與面談時段。</p>
+          </div>
+
+          <ul class="condition-list">
+            <li class="condition-row">
+              <span class="condition-key">希望職稱</span>
+              <span class="condition-val">資訊主管 ／ ERP 與 BI 系統整合主管</span>
+            </li>
+            <li class="condition-row">
+              <span class="condition-key">希望地區</span>
+              <span class="condition-val">台中市、苗栗縣</span>
+            </li>
+            <li class="condition-row">
+              <span class="condition-key">工作性質</span>
+              <span class="condition-val">全職工作 ｜ 日班 ｜ 待遇面議</span>
+            </li>
+            <li class="condition-row">
+              <span class="condition-key">希望產業</span>
+              <span class="condition-val">電腦及消費性電子、電子零組件、機械設備製造修配、化學相關、運輸工具製造業</span>
+            </li>
+          </ul>
+
+          <div class="well">
+            <div class="detail-block-label">履歷自傳核心摘要</div>
+            <p class="detail-text" style="font-size: 0.9375rem; color: var(--on-surface-variant);">
+              過去任職於不同規模製造業並擔任 MIS 課長，累積鼎新 ERP 跨廠導入、機房與資安合規、SQL 與 Crystal Reports 自動化計薪與營運分析實戰經驗。近年聚焦系統升級整合、MS SQL 調校、Excel VBA 自動化及 Python／Docker／AnythingLLM 原型研究，期能協助製造業提升資訊系統效能、數據應用深度與管理決策品質。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <span>黃財賢｜資深資訊主管履歷網站（資料來源：我的履歷表.pdf）</span>
+    <span>建議聯繫時間：平日晚上 6 點後、假日方便聯繫</span>
+  </footer>
+
+  <script>
+    const COMPETENCY_DATA = {
+      erp: {
+        tag: `01 ／ ERP・BI`,
+        title: `鼎新 ERP 與 BI 系統整合`,
+        stack: [`鼎新 ERP`, `鼎新 BI`, `SAP Crystal Reports`, `跨廠區連線整合`],
+        practice: `2024 年於陸昌化工面對舊版無客製程式原始碼的限制，獨立完成客製與標準程式差異比對、跨部門需求整合並順利上線；過去亦於高志先輔導台灣廠鼎新 ERP 上線，再赴大陸廠完成導入與跨廠區系統連線整合。`,
+        impact: `確保核心製造營運系統平穩升級不中斷，並在 BI 層建置料工費成本差異分析、多公司別銀行帳本分析，以及整合安全存量／MOQ／交期的庫存補貨預警表。`
+      },
+      sql: {
+        tag: `02 ／ Database`,
+        title: `MS SQL 效能調校與資料治理`,
+        stack: [`MS SQL`, `查詢邏輯重構`, `ERP 主檔資料清洗`, `SAP Crystal Reports`],
+        practice: `在陸昌化工優化 MS SQL 查詢邏輯，將半年原料成品進銷存報表產出時間從 50 分鐘縮短至 1 分鐘；同時透過 MS SQL 清洗整合 ERP 客戶主檔匯入 CRM，並建立五項費用依客戶歸屬與毛利貢獻度排名邏輯；任職泉順食品 8 年期間亦自行撰寫 SQL 搭配 Crystal Reports 計算業務與司機薪資。`,
+        impact: `解決大型報表等待瓶頸，提供正確、即時且可稽核的底層數據，直接支援採購補貨決策與管理層客戶獲利分析。`
+      },
+      crmhr: {
+        tag: `03 ／ Enterprise Apps`,
+        title: `CRM 與 HR 系統評估導入與整併`,
+        stack: [`HubSpot CRM`, `飛騰人資系統`, `ERP 主檔串接`, `跨部門需求分析`],
+        practice: `2024 年主導評估與導入飛騰人資系統，取代人工計算特休與請假並自動帶入計薪；2025 年依業務團隊需求評估 HubSpot CRM 方案，利用 MS SQL 清洗整併鼎新 ERP 客戶主檔後匯入上線。`,
+        impact: `大幅降低人資核對與計薪錯誤風險，同時讓前端業務客戶管理與後端 ERP 訂單資料保持一致。`
+      },
+      vba: {
+        tag: `04 ／ Automation`,
+        title: `Excel VBA 營運流程自動化與防呆`,
+        stack: [`Excel VBA`, `XML 格式轉檔`, `進口沖帳分類`, `QR Code 流水號規範`],
+        practice: `2026 年自主以 Excel VBA 開發客戶出貨檢驗 XML 轉檔程式，將 10 筆資料處理時間由 50 分鐘壓縮至 1.5 分鐘；同年優化進口費用沖帳分類流程，並依客戶規範調整 QR Code 標籤流水號格式。`,
+        impact: `作業省時約 97%、免除委外開發費用並獲客戶來信肯定，同時實質降低標籤不符導致的退貨與客訴風險。`
+      },
+      infra: {
+        tag: `05 ／ Security & Infra`,
+        title: `資安稽核合規與企業基礎架構維運`,
+        stack: [`AD / Mail / File Server`, `防火牆與 VPN`, `災難復原演練`, `資訊管理辦法`],
+        practice: `於陸昌化工協助建置資訊管理辦法並補齊稽核文件，達成核心客戶 80 分資安稽核門檻；歷任泉順、高志 MIS 課長與野寶科技系統工程師期間，統籌集團與多廠區機房、防火牆 VPN、無線網路、高可用核心主機群、OA 總機及定期備份與災難復原演練。`,
+        impact: `兼顧 24 小時穩定營運與外部大客戶稽核要求，並具備軟硬體規格評估、廠商議價與採購控管能力。`
+      },
+      ai: {
+        tag: `06 ／ AI Prototype`,
+        title: `AI 應用與文件管理原型驗證`,
+        stack: [`Python`, `Docker`, `AnythingLLM`, `Ollama`, `ISO 文件管理原型`],
+        practice: `2026 年運用 Python 搭配 Docker 部署 AnythingLLM 完成內部文件檢索原型，驗證 BI 報表資料轉換與 AI 輔助分析的可行性；並獨立以 Python 開發 ISO 文件管理系統原型。`,
+        impact: `在正式導入大規模專案前以低成本原型驗證技術落地路徑，提供管理層務實可靠的數位轉型評估基準。`
+      },
+      cert: {
+        tag: `07 ／ Credentials`,
+        title: `專業資格認證與跨場域溝通能力`,
+        stack: [`Microsoft MCTS`, `Cisco CCNA`, `AI 工作流實務班`, `台語精通`],
+        practice: `兼具 Microsoft 系統與 Cisco 網路國際認證基礎，持續透過 AI 工作流實務班更新技術視野；語言上台語精通、客語與英文略懂，熟悉製造業現場幹部、管理層與外部軟體供應商的溝通節奏。`,
+        impact: `能將管理層的營運目標精準轉譯為資訊架構規格，並帶動跨部門團隊順利配合系統變革。`
+      }
+    };
+
+    const FIT_ITEMS = {
+      erp: `【系統整合與升級】具備無客製原始碼環境下完成鼎新 ERP／BI 升級經驗，並有兩岸跨廠連線、飛騰 HR 及 HubSpot CRM 串接實績。`,
+      bi: `【SQL 與決策分析】曾將半年進銷存 BI 報表從 50 分鐘調校至 1 分鐘，並建置料工費差異、五項費用客戶歸屬與安全存量／MOQ 預警。`,
+      auto: `【作業流程自動化】自主以 Excel VBA 開發出貨 XML 轉檔省時約 97%（免委外），並優化進口沖帳與 QR Code 標籤規範降低客訴風險。`,
+      sec: `【資安合規與 AI 評估】達成核心客戶 80 分資安稽核門檻，具備 MCTS／CCNA 認證與機房災難復原經驗，並能以 Python／Docker 部署 AnythingLLM 驗證 AI 應用。`
+    };
+
+    function selectCompetency(key) {
+      const data = COMPETENCY_DATA[key];
+      if (!data) return;
+
+      const buttons = document.querySelectorAll('.comp-btn');
+      buttons.forEach(function (btn) {
+        const isSelected = btn.getAttribute('data-comp') === key;
+        btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+      });
+
+      const tagEl = document.getElementById('comp-detail-tag');
+      const titleEl = document.getElementById('comp-detail-title');
+      const stackEl = document.getElementById('comp-detail-stack');
+      const practiceEl = document.getElementById('comp-detail-practice');
+      const impactEl = document.getElementById('comp-detail-impact');
+
+      if (tagEl) tagEl.textContent = data.tag;
+      if (titleEl) titleEl.textContent = data.title;
+      if (practiceEl) practiceEl.textContent = data.practice;
+      if (impactEl) impactEl.textContent = data.impact;
+      if (stackEl) {
+        stackEl.innerHTML = '';
+        data.stack.forEach(function (item) {
+          const span = document.createElement('span');
+          span.className = 'tech-chip';
+          span.textContent = item;
+          stackEl.appendChild(span);
+        });
+      }
+    }
+
+    function filterCases(category) {
+      const pills = document.querySelectorAll('.filter-pill');
+      pills.forEach(function (pill) {
+        const active = pill.getAttribute('data-filter') === category;
+        pill.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+
+      const cards = document.querySelectorAll('.case-card');
+      cards.forEach(function (card) {
+        const cat = card.getAttribute('data-category');
+        if (category === 'all' || cat === category) {
+          card.removeAttribute('hidden');
+        } else {
+          card.setAttribute('hidden', '');
+        }
+      });
+    }
+
+    function buildFitSummaryText() {
+      const checked = Array.from(document.querySelectorAll('#fit-checklist input[type="checkbox"]:checked'));
+      if (checked.length === 0) {
+        return `請至少勾選一項企業資訊需求，系統將即時對應黃財賢（25+ 年資歷）之實務戰果。`;
+      }
+      const lines = checked.map(function (input) {
+        return FIT_ITEMS[input.value] || '';
+      }).filter(Boolean);
+      return lines.join(' ');
+    }
+
+    function updateRoleFit() {
+      const output = document.getElementById('fit-output-text');
+      if (output) {
+        output.textContent = buildFitSummaryText();
+      }
+      const fb = document.getElementById('copy-feedback');
+      if (fb) fb.textContent = '';
+    }
+
+    function copyExecutiveBrief() {
+      const fb = document.getElementById('copy-feedback');
+      const checked = Array.from(document.querySelectorAll('#fit-checklist input[type="checkbox"]:checked'));
+      const selectedBullets = checked.map(function (input) {
+        return FIT_ITEMS[input.value] || '';
+      }).filter(Boolean);
+
+      const brief = [
+        `【候選人履歷匹配摘要｜黃財賢】`,
+        `目標職務：資訊主管 ／ ERP 與 BI 系統整合主管（希望地區：台中市、苗栗縣）`,
+        `資歷背景：25 年以上企業資訊管理與系統整合（20+ 年製造業實戰）｜MCTS、CCNA、AI 工作流實務班`,
+        `聯繫時段：平日晚上 6 點後、假日方便聯繫（在職中，錄取後隨時可上班）`,
+        ``,
+        selectedBullets.length > 0 ? selectedBullets.join('\n') : `請參考完整履歷之 ERP/BI 整合、MS SQL 調校、VBA 自動化與資安治理實績。`
+      ].join('\n');
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(brief).then(function () {
+          if (fb) fb.textContent = `已複製匹配摘要至剪貼簿`;
+        }).catch(function () {
+          if (fb) fb.textContent = `瀏覽器限制剪貼簿存取，請直接選取文字複製`;
+        });
+      } else {
+        if (fb) fb.textContent = `目前環境不支援自動複製，請直接選取文字複製`;
+      }
+    }
+
+    function initEfficiencyChart() {
+      const canvas = document.getElementById('efficiencyChart');
+      if (!canvas || typeof Chart === 'undefined') return;
+
+      const styles = getComputedStyle(document.documentElement);
+      const colorPrimary = styles.getPropertyValue('--data-1').trim();
+      const colorPositive = styles.getPropertyValue('--data-2').trim();
+      const colorContext = styles.getPropertyValue('--data-context').trim();
+      const colorText = styles.getPropertyValue('--on-surface').trim();
+      const colorMuted = styles.getPropertyValue('--on-surface-variant').trim();
+      const colorGrid = styles.getPropertyValue('--outline-variant').trim();
+      const colorSurface = styles.getPropertyValue('--surface-container').trim();
+      const fontLabel = styles.getPropertyValue('--font-label').trim();
+
+      new Chart(canvas, {
+        type: 'bar',
+        data: {
+          labels: [
+            [`半年進銷存 BI 報表`, `(MS SQL 邏輯調校)`],
+            [`出貨檢驗 XML 轉檔`, `(10 筆 / Excel VBA)`]
+          ],
+          datasets: [
+            {
+              label: `改善前耗時 (分鐘)`,
+              data: [50, 50],
+              backgroundColor: colorContext,
+              borderRadius: 3,
+              barPercentage: 0.58,
+              categoryPercentage: 0.68
+            },
+            {
+              label: `改善後耗時 (分鐘)`,
+              data: [1, 1.5],
+              backgroundColor: [colorPositive, colorPrimary],
+              borderRadius: 3,
+              barPercentage: 0.58,
+              categoryPercentage: 0.68
+            }
+          ]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'top',
+              align: 'start',
+              labels: {
+                color: colorText,
+                boxWidth: 12,
+                boxHeight: 12,
+                font: {
+                  family: fontLabel,
+                  size: 12
+                }
+              }
+            },
+            tooltip: {
+              backgroundColor: colorSurface,
+              titleColor: colorText,
+              bodyColor: colorText,
+              borderColor: colorGrid,
+              borderWidth: 1,
+              callbacks: {
+                label: function (ctx) {
+                  return ctx.dataset.label + `：` + ctx.parsed.x + ` 分鐘`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              beginAtZero: true,
+              max: 55,
+              grid: {
+                color: colorGrid
+              },
+              ticks: {
+                color: colorMuted,
+                font: {
+                  family: fontLabel,
+                  size: 12
+                },
+                callback: function (val) {
+                  return val + ` 分`;
+                }
+              }
+            },
+            y: {
+              grid: {
+                display: false
+              },
+              ticks: {
+                color: colorText,
+                font: {
+                  size: 13
+                }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function initRevealObserver() {
+      const items = document.querySelectorAll('.reveal-item');
+      if (!('IntersectionObserver' in window)) {
+        items.forEach(function (el) { el.classList.add('is-visible'); });
+        return;
+      }
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      items.forEach(function (el) {
+        observer.observe(el);
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      if (typeof lucide !== 'undefined' && lucide.createIcons) {
+        lucide.createIcons();
+      }
+      updateRoleFit();
+      initEfficiencyChart();
+      initRevealObserver();
+    });
+  </script>
+</body>
+</html>
